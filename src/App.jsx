@@ -239,8 +239,8 @@ export default function App() {
   return <div className="min-h-screen lg:grid lg:grid-cols-[235px_minmax(0,1fr)]">
     <aside className="flex flex-col border-b border-line bg-white lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 px-5 py-5 lg:px-6 lg:py-7">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-brand text-ink"><Icon name="book" size={23} /></span>
-        <div><p className="font-display text-[22px] leading-tight font-extrabold tracking-[-.06em]">studyroom<span className="text-accent">.</span></p><p className="text-sm text-muted">Learning workspace</p></div>
+        <img src="/logos/03-horizontal-lockup_light-colourway_transparent.svg" alt="Vidhwan Labs" className="h-11 w-auto" />
+        
       </div>
       <nav aria-label="Workspace" className="grid grid-cols-2 gap-1 px-3 pb-3 sm:grid-cols-3 lg:block lg:space-y-1 lg:px-4 lg:pt-5">
         <p className="hidden px-3 pb-2 text-sm font-bold tracking-wide text-muted lg:block">WORKSPACE</p>
@@ -250,12 +250,21 @@ export default function App() {
       <div className="mx-4 mt-auto mb-5 hidden rounded-2xl border border-line bg-surface p-3.5 lg:block">
         <p className="flex items-center gap-2 text-sm font-bold"><Icon name="grid" size={16} /> Design preview</p><p className="mt-1 text-sm leading-5 text-muted">Settings reset after this session. Saved cards stay in this browser.</p>
       </div>
-    <img
-  src="/logos/03-horizontal-lockup_light-colourway_transparent.svg"
-  alt="Vidhwan"
-  style={{ height: 32, width: "auto" }}
-/>
-
+    </aside>
+    <div className="min-w-0">
+      <header className="border-b border-line bg-white">
+        <div className="mx-auto flex min-h-[75px] max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7 lg:px-9">
+          <div className="flex items-center gap-2 text-sm text-muted"><span>Workspace</span><Icon name="chevron" size={14} /><span className="font-bold text-ink">{view === 'Activity' ? profile.nav : view}</span></div>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink" style={{ backdropFilter: 'none', boxShadow: 'rgba(0, 0, 0, 0.25) 0px 4px 4px 0px', '--figma-make-local-effect-type': 'DROP_SHADOW' }}>{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
+            <button className={secondary} onClick={() => setModal('settings')} style={{ backdropFilter: 'none', boxShadow: 'rgba(0, 0, 0, 0.25) 0px 4px 4px 0px inset', '--figma-make-local-effect-type': 'INNER_SHADOW' }}>Grade {grade}<Icon name="down" size={15} /></button>
+            <span title={profile.name} aria-label={profile.name} className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-tint text-sm font-extrabold text-ink">{profile.initials}</span>
+          </div>
+        </div>
+      </header>
+      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-7 lg:px-9 lg:py-8">
+        {view === 'Overview' ? <>
+          <div className="mb-6">
             <h1 tabIndex={-1} ref={heading} className="font-display text-[clamp(1.85rem,3.5vw,2.55rem)] leading-tight font-extrabold tracking-[-.055em]">{profile.greeting}</h1>
             <p className="mt-1.5 text-base text-muted">{role === 'Student' ? 'What would you like to learn today?' : `Here’s what’s happening in your Grade ${grade} workspace.`}</p>
           </div>
