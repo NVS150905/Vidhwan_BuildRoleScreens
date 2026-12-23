@@ -326,16 +326,7 @@ export default function App() {
       </main>
     </div>
     {modal && <Dialog title={modal === 'photo' ? 'Ask with a photo' : modal === 'settings' ? 'Workspace settings' : selected.title} onClose={() => setModal(null)}>
-      {modal === 'settings' && <div className="space-y-4">
-        <label className="block text-sm font-bold">Active grade<select className="mt-2 block min-h-11 w-full rounded-xl border border-control px-3" value={grade} onChange={event => setGrade(Number(event.target.value))}>{gradeOptions.map(option => <option key={option} value={option}>Grade {option}</option>)}</select></label>
-        <p className="text-sm leading-6 text-muted">This setting applies across all five role previews. Changes and review decisions are kept only while this preview is open.</p>
-        <section className="rounded-xl bg-brand-wash p-4" aria-labelledby="test-targets">
-          <h3 id="test-targets" className="font-display text-lg font-extrabold">Low-end phone test targets</h3>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{testDevices.map(device => <li key={device}>{device}</li>)}</ul>
-          <p className="mt-2 text-sm text-muted">Physical-device testing pending: check offline reopen in airplane mode, the full-storage message, and the photo and refusal flows on each phone.</p>
-        </section>
-        <button className={primary} onClick={() => setModal(null)}>Done</button>
-      </div>}
+      {modal === 'settings' &&}
       {modal === 'photo' && <PhotoFlow grade={grade} />}
       {modal === 'detail' && <div className="space-y-4">
         <p className="text-sm text-muted">{selected.subject} · Grade {grade}</p>
