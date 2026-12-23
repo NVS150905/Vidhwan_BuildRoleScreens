@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { readRevisionCards, revisionBytes, revisionKey, revisionLimit, writeRevisionCards, type RevisionCard } from './revision-storage'
+import { readRevisionCards, revisionBytes, revisionKey, revisionLimit, writeRevisionCards } from './revision-storage.js'
 
 const icons = {
   home: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
@@ -22,7 +21,7 @@ const icons = {
   download: 'M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4',
 }
 
-function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) {
+function Icon({ name, size = 20 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]} /></svg>
 }
 
@@ -58,38 +57,35 @@ const roles = {
   'School admin': { initials: 'ML', name: 'Morgan Lee', greeting: 'Welcome, Morgan!', title: 'Make learning safer\nacross your school.', copy: 'Explore grade settings, review workflows, and the messages students see when they need support.', action: 'Open grade settings', activity: 'School review activity', nav: 'School activity' },
   Parent: { initials: 'RM', name: 'Riya Mehta', greeting: 'Welcome, Riya!', title: 'Stay close to\nthe learning journey.', copy: 'See recent practice and understand the labels and guidance that appear in your learner’s workspace.', action: 'View learning activity', activity: 'Recent learner activity', nav: 'Learning activity' },
 }
-type Role = keyof typeof roles
-type View = 'Overview' | 'Activity' | 'Review Studio' | 'Safety & support' | 'Offline revision'
-type Modal = 'photo' | 'settings' | 'detail'
 const gradeOptions = Array.from({ length: 5 }, (_, index) => index + 6)
 const lessons = [
   { id: 'math', subject: 'Mathematics', title: 'Solving linear equations', icon: 'book', source: 'Studyroom sample explanation · Mathematics', when: 'Today', text: 'To solve an equation like 2x + 7 = 19, undo the addition first. Subtract 7 from both sides, then divide both sides by 2. Substitute your result back into the original equation to check it.' },
   { id: 'science', subject: 'Science', title: 'How plants make food', icon: 'flask', source: 'Studyroom sample notes · Science', when: 'Yesterday', text: 'Plants use energy from light to turn carbon dioxide and water into sugars. This process is called photosynthesis. Oxygen is released along the way.' },
-] as const
+]
 const refusals = [
   { code: 'UNCLEAR_PHOTO', title: 'Unreadable photo', message: 'I can help once I can read the question. Try taking another photo in good light, or type the question instead.' },
   { code: 'PERSONAL_INFO', title: 'Personal information', message: 'Let’s keep your information private. Crop out names, faces, and other personal details, then try again with just the question.' },
   { code: 'ASSESSMENT_IN_PROGRESS', title: 'Active assessment', message: 'I can’t give answers during a test. Afterward, we can practice a similar example together so you feel more confident next time.' },
   { code: 'UNSAFE_CONTENT', title: 'Unsafe content', message: 'I can’t help with something that might hurt you or someone else. If you’re worried about safety, talk to a trusted adult. We can work on a safe learning question instead.' },
   { code: 'OUT_OF_SCOPE', title: 'Outside learning scope', message: 'I’m here to help with school learning. Try telling me which topic you’re working on, and we can find a useful next step together.' },
-] as const
+]
 
 const panel = 'rounded-[20px] border border-line bg-white'
 const primary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted'
 const secondary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-control bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-brand-wash'
-const roleKeys = Object.keys(roles) as Role[]
+const roleKeys = Object.keys(roles)
 const testDevices = ['Redmi A2 (2 GB RAM)', 'Samsung Galaxy A03 Core (2 GB RAM)', 'Nokia C12 (2 GB RAM)']
 
-function Label({ kind, reviewed = false }: { kind: 'ai' | 'source'; reviewed?: boolean }) {
+function Label({ kind, reviewed = false }) {
   return <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${kind === 'source' ? 'bg-brand-tint text-ink' : reviewed ? 'bg-ink text-white' : 'bg-surface text-ink'}`}><span className="shrink-0"><Icon name={kind === 'source' ? 'info' : reviewed ? 'check' : 'sparkle'} size={13} /></span>{kind === 'source' ? 'Not textbook-verified' : reviewed ? 'Teacher-reviewed' : 'AI-prepared, not yet teacher-reviewed'}</span>
 }
 
-function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null)
+function Dialog({ title, onClose, children }) {
+  const ref = useRef(null)
   useEffect(() => {
     const element = ref.current
     if (!element) return
-    const previous = document.activeElement as HTMLElement | null
+    const previous = document.activeElement
     element.showModal()
     return () => { element.close(); previous?.focus() }
   }, [])
@@ -99,15 +95,15 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
   </dialog>
 }
 
-function PhotoFlow({ grade }: { grade: number }) {
-  const [file, setFile] = useState<File>()
+function PhotoFlow({ grade }) {
+  const [file, setFile] = useState()
   const [question, setQuestion] = useState('')
   const [preview, setPreview] = useState('')
   const [broken, setBroken] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(false)
   const [scenario, setScenario] = useState('hint')
-  const resultHeading = useRef<HTMLHeadingElement>(null)
+  const resultHeading = useRef(null)
   useEffect(() => {
     if (!file) { setPreview(''); return }
     const url = URL.createObjectURL(file)
@@ -150,19 +146,19 @@ function PhotoFlow({ grade }: { grade: number }) {
 }
 
 export default function App() {
-  const [role, setRole] = useState<Role>('Student')
+  const [role, setRole] = useState('Student')
   const [grade, setGrade] = useState(() => gradeOptions[Math.floor(gradeOptions.length / 2)])
-  const [view, setView] = useState<View>('Overview')
-  const [modal, setModal] = useState<Modal | null>(null)
-  const [selected, setSelected] = useState<(typeof lessons)[number]>(lessons[0])
-  const [reviews, setReviews] = useState<Record<string, boolean>>({})
+  const [view, setView] = useState('Overview')
+  const [modal, setModal] = useState(null)
+  const [selected, setSelected] = useState(lessons[0])
+  const [reviews, setReviews] = useState({})
   const [filter, setFilter] = useState('All')
-  const [savedCards, setSavedCards] = useState<RevisionCard[]>([])
+  const [savedCards, setSavedCards] = useState([])
   const [storageStatus, setStorageStatus] = useState('')
   const [offlineReady, setOfflineReady] = useState(false)
-  const heading = useRef<HTMLHeadingElement>(null)
+  const heading = useRef(null)
   const profile = roles[role]
-  const reviewed = (id: string) => Boolean(reviews[`${grade}:${id}`])
+  const reviewed = (id) => Boolean(reviews[`${grade}:${id}`])
   const pending = lessons.filter(item => !reviewed(item.id)).length
   const canReview = role === 'Subject teacher'
   const selectedCardId = `${grade}:${selected.id}`
@@ -173,7 +169,7 @@ export default function App() {
       try { setSavedCards(readRevisionCards(localStorage)) }
       catch { setStorageStatus('Saved cards could not be read in this browser.') }
     }
-    const sync = (event: StorageEvent) => { if (event.key === revisionKey || event.key === null) refresh() }
+    const sync = (event) => { if (event.key === revisionKey || event.key === null) refresh() }
     refresh()
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
@@ -188,9 +184,9 @@ export default function App() {
     }).catch(() => { /* The UI keeps its offline readiness notice. */ })
     return () => { mounted = false }
   }, [])
-  const go = (next: View) => { setStorageStatus(''); setView(next); window.scrollTo(0, 0); requestAnimationFrame(() => heading.current?.focus()) }
-  const openItem = (item: (typeof lessons)[number]) => { setStorageStatus(''); setSelected(item); setModal('detail') }
-  const updateCard = (id: string, card?: RevisionCard) => {
+  const go = (next) => { setStorageStatus(''); setView(next); window.scrollTo(0, 0); requestAnimationFrame(() => heading.current?.focus()) }
+  const openItem = (item) => { setStorageStatus(''); setSelected(item); setModal('detail') }
+  const updateCard = (id, card) => {
     try {
       const current = readRevisionCards(localStorage)
       const next = current.filter(item => item.id !== id)
@@ -217,12 +213,12 @@ export default function App() {
     { label: 'Review Studio', view: 'Review Studio', icon: 'flask' },
     { label: 'Offline revision', view: 'Offline revision', icon: 'download' },
     { label: 'Safety & support', view: 'Safety & support', icon: 'shield' },
-  ] as const
+  ]
   const cards = [
     { icon: 'camera', title: 'Photo question', text: 'Snap a homework question and get a helpful next step.', action: 'Add a photo', tone: 'bg-brand-soft text-accent', run: () => setModal('photo') },
     { icon: 'flask', title: 'Review Studio', text: role === 'Student' ? 'See what’s been reviewed and where learning content comes from.' : `${pending} ${pending === 1 ? 'item' : 'items'} awaiting teacher review for Grade ${grade}.`, action: 'Explore the studio', tone: 'bg-ink text-white', run: () => go('Review Studio') },
     { icon: 'shield', title: 'Safety & support', text: 'See how Studyroom responds when a question needs extra care.', action: 'View safety examples', tone: 'bg-surface text-ink', run: () => go('Safety & support') },
-  ] as const
+  ]
 
   function activity(studio = false) {
     const rows = studio ? lessons.filter(item => filter === 'All' || (filter === 'Reviewed' ? reviewed(item.id) : !reviewed(item.id))) : lessons
@@ -260,7 +256,7 @@ export default function App() {
         <div className="mx-auto flex min-h-[75px] max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7 lg:px-9">
           <div className="flex items-center gap-2 text-sm text-muted"><span>Workspace</span><Icon name="chevron" size={14} /><span className="font-bold text-ink">{view === 'Activity' ? profile.nav : view}</span></div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value as Role); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink">{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
+            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink">{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
             <button className={secondary} onClick={() => setModal('settings')}>Grade {grade}<Icon name="down" size={15} /></button>
             <span title={profile.name} aria-label={profile.name} className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-tint text-sm font-extrabold text-ink">{profile.initials}</span>
           </div>
