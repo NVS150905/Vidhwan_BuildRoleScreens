@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A role-based learning app for students, teachers, school admins, and parents to review grade-specific content, ask questions with photos, and access clear, caring guidance.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
