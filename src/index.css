@@ -4,26 +4,41 @@
 @theme {
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Manrope', system-ui, sans-serif;
-  --color-ink: #24193a;
-  --color-muted: #635773;
-  --color-accent: #623eb6;
-  --color-line: #e8e1f0;
+  --color-white: #ffffff;
+  --color-ink: #0B0B0B;
+  --color-brand: #FF6A13;
+  --color-accent: color-mix(in srgb, var(--color-brand) 55%, var(--color-ink));
+  --color-brand-hover: color-mix(in srgb, var(--color-brand) 88%, var(--color-ink));
+  --color-brand-wash: color-mix(in srgb, var(--color-brand) 5%, var(--color-white));
+  --color-brand-soft: color-mix(in srgb, var(--color-brand) 14%, var(--color-white));
+  --color-brand-tint: color-mix(in srgb, var(--color-brand) 26%, var(--color-white));
+  --color-muted: color-mix(in srgb, var(--color-ink) 70%, var(--color-white));
+  --color-control: color-mix(in srgb, var(--color-ink) 54%, var(--color-white));
+  --color-line: color-mix(in srgb, var(--color-ink) 13%, var(--color-white));
+  --color-surface: color-mix(in srgb, var(--color-ink) 3%, var(--color-white));
 }
 
 @layer base {
   html {
+    color-scheme: light;
+    accent-color: var(--color-accent);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background: #fcfaff;
+    background: var(--color-surface);
     color: var(--color-ink);
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {

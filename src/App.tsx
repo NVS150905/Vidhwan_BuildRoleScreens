@@ -27,25 +27,25 @@ function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) 
 function Notebook() {
   return <svg viewBox="0 0 470 290" className="pointer-events-none absolute bottom-0 right-[1%] h-full w-[48%] max-md:hidden" fill="none" aria-hidden="true">
     <defs>
-      <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7658ca" opacity=".28" /></pattern>
-      <linearGradient id="orbit-fill" x1="100" y1="45" x2="390" y2="240" gradientUnits="userSpaceOnUse"><stop stopColor="#d7c8fc"/><stop offset="1" stopColor="#eee7ff"/></linearGradient>
-      <linearGradient id="page-fill" x1="100" y1="70" x2="345" y2="220" gradientUnits="userSpaceOnUse"><stop stopColor="#fff"/><stop offset="1" stopColor="#eee5ff"/></linearGradient>
+      <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--color-accent)" opacity=".32" /></pattern>
+      <linearGradient id="orbit-fill" x1="100" y1="45" x2="390" y2="240" gradientUnits="userSpaceOnUse"><stop stopColor="var(--color-brand-tint)"/><stop offset="1" stopColor="var(--color-brand-wash)"/></linearGradient>
+      <linearGradient id="page-fill" x1="100" y1="70" x2="345" y2="220" gradientUnits="userSpaceOnUse"><stop stopColor="var(--color-white)"/><stop offset="1" stopColor="var(--color-brand-soft)"/></linearGradient>
     </defs>
     <circle cx="248" cy="143" r="111" fill="url(#orbit-fill)" />
-    <circle cx="248" cy="143" r="127" stroke="#9679dc" strokeDasharray="3 7" opacity=".64" />
-    <path d="M80 115c-32 26-45 50-37 66 17 36 125 33 238-11s190-105 173-141c-7-15-31-22-64-21" transform="translate(0 40)" stroke="#a58be5" strokeWidth="1.4"/>
+    <circle cx="248" cy="143" r="127" stroke="var(--color-accent)" strokeDasharray="3 7" opacity=".54" />
+    <path d="M80 115c-32 26-45 50-37 66 17 36 125 33 238-11s190-105 173-141c-7-15-31-22-64-21" transform="translate(0 40)" stroke="var(--color-brand-hover)" strokeWidth="1.4"/>
     <path d="M56 48h60v63H56zM367 179h69v64h-69z" fill="url(#dots)"/>
-    <path d="M99 143l27-24 84 31 50-61 116 9-4 9-18 99-111 31-119-46z" fill="#c8b6f3" opacity=".62" transform="translate(0 11)"/>
-    <path d="M106 81c47-6 86 8 116 43 36-37 76-47 129-44l17 114c-59 2-94 14-130 43-45-29-87-39-141-37z" fill="#7957c8"/>
-    <path d="M111 76c45-4 84 10 112 41 36-36 74-45 122-43l15 107c-54 0-87 12-124 40-41-26-82-37-133-34z" fill="url(#page-fill)" stroke="#7957c8" strokeWidth="2.5" strokeLinejoin="round"/>
-    <path d="m223 117 13 104M121 175c36 0 74 10 110 37m11-4c30-22 63-34 102-37" stroke="#a78bdd" strokeWidth="1.7" strokeLinecap="round"/>
-    <path d="M131 107c25 0 43 6 63 17m-65-3c25 0 45 7 66 18m-68-4c26 0 47 8 65 18m-67-4c19 0 40 7 53 13m76-23c19-13 41-20 66-22m-65 35c22-13 42-19 68-21m-65 34c20-12 43-17 60-19" stroke="#b39be9" strokeWidth="2.5" strokeLinecap="round"/>
-    <path d="M293 92c8-3 14-3 21-4l8 30-11-5-8 10z" fill="#a583ef"/>
-    <g transform="rotate(34 358 148)"><rect x="352" y="94" width="15" height="98" rx="5" fill="#abebd1" stroke="#337f70" strokeWidth="1.8"/><path d="m352 184 7.5 19 7.5-19z" fill="#fff7dd" stroke="#337f70" strokeWidth="1.8" strokeLinejoin="round"/><path d="m357 197 2.5 6 2.5-6z" fill="#337f70"/><path d="M359.5 113v64m-7.5-70h15" stroke="#337f70" strokeWidth="1.5"/></g>
-    <path d="M154 39c3 15 7 19 22 22-15 3-19 7-22 22-3-15-7-19-22-22 15-3 19-7 22-22z" fill="#fff" stroke="#855ed0" strokeWidth="2"/>
-    <path d="M373 33c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z" fill="#b1ecd6" stroke="#478978" strokeWidth="1.5"/>
-    <path d="M73 187c2 9 4 11 13 13-9 2-11 4-13 13-2-9-4-11-13-13 9-2 11-4 13-13z" fill="#fff" stroke="#855ed0" strokeWidth="1.5"/>
-    <circle cx="404" cy="153" r="5" fill="#a185df"/><circle cx="190" cy="240" r="4" fill="#9777d7"/><circle cx="99" cy="130" r="3" fill="#9777d7"/>
+    <path d="M99 143l27-24 84 31 50-61 116 9-4 9-18 99-111 31-119-46z" fill="var(--color-brand)" opacity=".24" transform="translate(0 11)"/>
+    <path d="M106 81c47-6 86 8 116 43 36-37 76-47 129-44l17 114c-59 2-94 14-130 43-45-29-87-39-141-37z" fill="var(--color-ink)"/>
+    <path d="M111 76c45-4 84 10 112 41 36-36 74-45 122-43l15 107c-54 0-87 12-124 40-41-26-82-37-133-34z" fill="url(#page-fill)" stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round"/>
+    <path d="m223 117 13 104M121 175c36 0 74 10 110 37m11-4c30-22 63-34 102-37" stroke="var(--color-brand-hover)" strokeWidth="1.7" strokeLinecap="round"/>
+    <path d="M131 107c25 0 43 6 63 17m-65-3c25 0 45 7 66 18m-68-4c26 0 47 8 65 18m-67-4c19 0 40 7 53 13m76-23c19-13 41-20 66-22m-65 35c22-13 42-19 68-21m-65 34c20-12 43-17 60-19" stroke="var(--color-control)" strokeWidth="2.5" strokeLinecap="round"/>
+    <path d="M293 92c8-3 14-3 21-4l8 30-11-5-8 10z" fill="var(--color-brand)"/>
+    <g transform="rotate(34 358 148)" stroke="var(--color-ink)"><rect x="352" y="94" width="15" height="98" rx="5" fill="var(--color-brand)" strokeWidth="1.8"/><path d="m352 184 7.5 19 7.5-19z" fill="var(--color-white)" strokeWidth="1.8" strokeLinejoin="round"/><path d="m357 197 2.5 6 2.5-6z" fill="var(--color-ink)"/><path d="M359.5 113v64m-7.5-70h15" strokeWidth="1.5"/></g>
+    <path d="M154 39c3 15 7 19 22 22-15 3-19 7-22 22-3-15-7-19-22-22 15-3 19-7 22-22z" fill="var(--color-white)" stroke="var(--color-ink)" strokeWidth="2"/>
+    <path d="M373 33c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z" fill="var(--color-brand)" stroke="var(--color-ink)" strokeWidth="1.5"/>
+    <path d="M73 187c2 9 4 11 13 13-9 2-11 4-13 13-2-9-4-11-13-13 9-2 11-4 13-13z" fill="var(--color-white)" stroke="var(--color-ink)" strokeWidth="1.5"/>
+    <circle cx="404" cy="153" r="5" fill="var(--color-brand-hover)"/><circle cx="190" cy="240" r="4" fill="var(--color-ink)"/><circle cx="99" cy="130" r="3" fill="var(--color-accent)"/>
   </svg>
 }
 
@@ -73,12 +73,12 @@ const refusals = [
 ] as const
 
 const panel = 'rounded-[20px] border border-line bg-white'
-const primary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-bold text-white hover:bg-[#5034a1] disabled:cursor-not-allowed disabled:bg-[#e8e0f8] disabled:text-muted'
-const secondary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-[#f7f3ff]'
+const primary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted'
+const secondary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-control bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-brand-wash'
 const roleKeys = Object.keys(roles) as Role[]
 
 function Label({ kind, reviewed = false }: { kind: 'ai' | 'source'; reviewed?: boolean }) {
-  return <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${kind === 'source' ? 'bg-[#fff2d8] text-[#735016]' : reviewed ? 'bg-[#dcf5e9] text-[#215f4c]' : 'bg-[#f0e8ff] text-[#59368c]'}`}><span className="shrink-0"><Icon name={kind === 'source' ? 'info' : reviewed ? 'check' : 'sparkle'} size={13} /></span>{kind === 'source' ? 'Not textbook-verified' : reviewed ? 'Teacher-reviewed' : 'AI-prepared, not yet teacher-reviewed'}</span>
+  return <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${kind === 'source' ? 'bg-brand-tint text-ink' : reviewed ? 'bg-ink text-white' : 'bg-surface text-ink'}`}><span className="shrink-0"><Icon name={kind === 'source' ? 'info' : reviewed ? 'check' : 'sparkle'} size={13} /></span>{kind === 'source' ? 'Not textbook-verified' : reviewed ? 'Teacher-reviewed' : 'AI-prepared, not yet teacher-reviewed'}</span>
 }
 
 function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -90,7 +90,7 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
     element.showModal()
     return () => { element.close(); previous?.focus() }
   }, [])
-  return <dialog ref={ref} aria-labelledby="dialog-title" onCancel={(event) => { event.preventDefault(); onClose() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-[24px] border border-line bg-white p-5 text-ink shadow-2xl backdrop:bg-[#241737]/45 sm:p-7">
+  return <dialog ref={ref} aria-labelledby="dialog-title" onCancel={(event) => { event.preventDefault(); onClose() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-[24px] border border-line bg-white p-5 text-ink shadow-2xl shadow-ink/25 backdrop:bg-ink/45 sm:p-7">
     <div className="mb-4 flex items-center justify-between gap-3"><h2 id="dialog-title" className="font-display text-2xl font-bold">{title}</h2><button className={`${secondary} w-11 shrink-0 !px-0`} aria-label="Close dialog" onClick={onClose}><Icon name="close" /></button></div>
     {children}
   </dialog>
@@ -114,7 +114,7 @@ function PhotoFlow({ grade }: { grade: number }) {
   useEffect(() => { if (result) resultHeading.current?.focus() }, [result])
   const refusal = refusals.find(item => item.code === scenario)
   if (result) return <div className="space-y-4">
-    <div className="rounded-xl bg-[#f3ecff] p-4">
+    <div className="rounded-xl bg-brand-soft p-4">
       <p className="mb-2 text-sm font-bold text-accent">Sample response · Grade {grade}</p>
       <h3 tabIndex={-1} ref={resultHeading} className="mb-2 font-display text-xl font-bold">{refusal?.title ?? 'Start with one step'}</h3>
       <p className="text-sm leading-6">{refusal?.message ?? 'For the sample equation 2x + 7 = 19, start by subtracting 7 from both sides. What equation do you have now?'}</p>
@@ -124,7 +124,7 @@ function PhotoFlow({ grade }: { grade: number }) {
   </div>
   return <form className="space-y-4" onSubmit={event => { event.preventDefault(); if (!broken && file || question.trim()) setResult(true) }}>
     <p className="text-sm leading-6 text-muted">Add a photo of just the question, or type it below. Photos stay on this screen and aren’t sent anywhere.</p>
-    <label className="block cursor-pointer rounded-xl border border-dashed border-[#9c83d0] bg-[#faf7ff] p-4 text-center text-sm font-bold text-accent focus-within:outline-2 focus-within:outline-offset-2">
+    <label className="block cursor-pointer rounded-xl border border-dashed border-control bg-brand-wash p-4 text-center text-sm font-bold text-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
       <span className="flex min-h-11 items-center justify-center gap-2"><Icon name="upload" />{file ? 'Choose a different photo' : 'Choose or take a photo'}</span>
       <input className="sr-only" type="file" accept="image/*" onChange={event => {
         const next = event.target.files?.[0]
@@ -133,14 +133,14 @@ function PhotoFlow({ grade }: { grade: number }) {
         setError(''); setBroken(false); setPreview(''); setFile(next)
       }} />
     </label>
-    {error && <p role="alert" className="text-sm text-[#882940]">{error}</p>}
+    {error && <p role="alert" className="text-sm font-bold text-accent">{error}</p>}
     {file && <div className="flex flex-wrap items-center gap-3">
-      {preview && (broken ? <p role="alert" className="text-sm">Photo preview unavailable. Choose another photo or type the question.</p> : <img className="h-28 w-36 rounded-lg bg-[#f3ecff] object-contain" src={preview} alt="Selected question preview" onError={() => setBroken(true)} />)}
+      {preview && (broken ? <p role="alert" className="text-sm">Photo preview unavailable. Choose another photo or type the question.</p> : <img className="h-28 w-36 rounded-lg bg-surface object-contain" src={preview} alt="Selected question preview" onError={() => setBroken(true)} />)}
       <span className="min-w-0 flex-1 break-all text-sm">{file.name}</span><button type="button" className={secondary} onClick={() => setFile(undefined)}>Remove</button>
     </div>}
-    <label className="block text-sm font-bold">Question <textarea rows={2} value={question} onChange={event => setQuestion(event.target.value)} className="mt-1 block w-full rounded-xl border border-line p-3 font-normal" placeholder="Type your question here…" /></label>
+    <label className="block text-sm font-bold">Question <textarea rows={2} value={question} onChange={event => setQuestion(event.target.value)} className="mt-1 block w-full rounded-xl border border-control p-3 font-normal placeholder:text-muted" placeholder="Type your question here…" /></label>
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <label className="block max-w-full text-sm font-bold">Preview outcome<select value={scenario} onChange={event => setScenario(event.target.value)} className="mt-1 block min-h-11 max-w-full rounded-xl border border-line px-3 font-normal"><option value="hint">Learning hint</option>{refusals.map(item => <option key={item.code} value={item.code}>{item.title}</option>)}</select></label>
+      <label className="block max-w-full text-sm font-bold">Preview outcome<select value={scenario} onChange={event => setScenario(event.target.value)} className="mt-1 block min-h-11 max-w-full rounded-xl border border-control px-3 font-normal"><option value="hint">Learning hint</option>{refusals.map(item => <option key={item.code} value={item.code}>{item.title}</option>)}</select></label>
       <button type="submit" className={primary} disabled={!question.trim() && (!file || broken)}>Show sample response <Icon name="arrow" size={16} /></button>
     </div>
   </form>
@@ -176,17 +176,17 @@ export default function App() {
     { label: 'Safety & support', view: 'Safety & support', icon: 'shield' },
   ] as const
   const cards = [
-    { icon: 'camera', title: 'Photo question', text: 'Snap a homework question and get a helpful next step.', action: 'Add a photo', tone: 'bg-[#eee4ff] text-[#633bb2]', run: () => setModal('photo') },
-    { icon: 'flask', title: 'Review Studio', text: role === 'Student' ? 'See what’s been reviewed and where learning content comes from.' : `${pending} ${pending === 1 ? 'item' : 'items'} awaiting teacher review for Grade ${grade}.`, action: 'Explore the studio', tone: 'bg-[#def4eb] text-[#286d59]', run: () => go('Review Studio') },
-    { icon: 'shield', title: 'Safety & support', text: 'See how Studyroom responds when a question needs extra care.', action: 'View safety examples', tone: 'bg-[#fff0da] text-[#895410]', run: () => go('Safety & support') },
+    { icon: 'camera', title: 'Photo question', text: 'Snap a homework question and get a helpful next step.', action: 'Add a photo', tone: 'bg-brand-soft text-accent', run: () => setModal('photo') },
+    { icon: 'flask', title: 'Review Studio', text: role === 'Student' ? 'See what’s been reviewed and where learning content comes from.' : `${pending} ${pending === 1 ? 'item' : 'items'} awaiting teacher review for Grade ${grade}.`, action: 'Explore the studio', tone: 'bg-ink text-white', run: () => go('Review Studio') },
+    { icon: 'shield', title: 'Safety & support', text: 'See how Studyroom responds when a question needs extra care.', action: 'View safety examples', tone: 'bg-surface text-ink', run: () => go('Safety & support') },
   ] as const
 
   function activity(studio = false) {
     const rows = studio ? lessons.filter(item => filter === 'All' || (filter === 'Reviewed' ? reviewed(item.id) : !reviewed(item.id))) : lessons
     return <div className={`${panel} overflow-hidden`}>
       {rows.length === 0 && <p className="p-5 text-sm text-muted">No items match this filter for Grade {grade}.</p>}
-      {rows.map(item => <button key={item.id} type="button" onClick={() => openItem(item)} className="flex w-full cursor-pointer items-center gap-3 border-b border-line p-4 text-left last:border-b-0 hover:bg-[#fbf8ff] focus-visible:outline-offset-[-3px] sm:gap-4 sm:px-5">
-        <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${item.id === 'math' ? 'bg-[#eee4ff] text-[#633bb2]' : 'bg-[#def4eb] text-[#286d59]'}`}><Icon name={item.icon} /></span>
+      {rows.map(item => <button key={item.id} type="button" onClick={() => openItem(item)} className="flex w-full cursor-pointer items-center gap-3 border-b border-line p-4 text-left last:border-b-0 hover:bg-brand-wash focus-visible:outline-offset-[-3px] sm:gap-4 sm:px-5">
+        <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${item.id === 'math' ? 'bg-brand-soft text-accent' : 'bg-surface text-ink'}`}><Icon name={item.icon} /></span>
         <span className="grid min-w-0 flex-1 items-center gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] lg:gap-4">
           <span><span className="block text-sm font-bold">{item.title}</span><span className="block text-sm text-muted">{item.subject} · Grade {grade}</span></span>
           <span className="flex flex-wrap gap-1.5"><Label kind="ai" reviewed={reviewed(item.id)} /><Label kind="source" /><span className="w-full text-sm text-muted">Source: {item.source}</span></span>
@@ -200,15 +200,15 @@ export default function App() {
   return <div className="min-h-screen lg:grid lg:grid-cols-[235px_minmax(0,1fr)]">
     <aside className="flex flex-col border-b border-line bg-white lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 px-5 py-5 lg:px-6 lg:py-7">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-accent text-white"><Icon name="book" size={23} /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-brand text-ink"><Icon name="book" size={23} /></span>
         <div><p className="font-display text-[22px] leading-tight font-extrabold tracking-[-.06em]">studyroom<span className="text-accent">.</span></p><p className="text-sm text-muted">Learning workspace</p></div>
       </div>
       <nav aria-label="Workspace" className="grid grid-cols-2 gap-1 px-3 pb-3 sm:grid-cols-3 lg:block lg:space-y-1 lg:px-4 lg:pt-5">
         <p className="hidden px-3 pb-2 text-sm font-bold tracking-wide text-muted lg:block">WORKSPACE</p>
-        {nav.map(item => <button key={item.view} aria-current={view === item.view ? 'page' : undefined} onClick={() => go(item.view)} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm lg:gap-3 ${view === item.view ? 'bg-[#eee6fd] font-extrabold text-[#5633a3]' : 'font-semibold text-muted hover:bg-[#f8f4ff]'}`}><span className="shrink-0"><Icon name={item.icon} size={19} /></span>{item.label}</button>)}
-        <button onClick={() => setModal('settings')} className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-muted hover:bg-[#f8f4ff] lg:gap-3"><Icon name="settings" size={19} />Settings</button>
+        {nav.map(item => <button key={item.view} aria-current={view === item.view ? 'page' : undefined} onClick={() => go(item.view)} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm lg:gap-3 ${view === item.view ? 'bg-brand-soft font-extrabold text-accent' : 'font-semibold text-muted hover:bg-brand-wash'}`}><span className="shrink-0"><Icon name={item.icon} size={19} /></span>{item.label}</button>)}
+        <button onClick={() => setModal('settings')} className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-muted hover:bg-brand-wash lg:gap-3"><Icon name="settings" size={19} />Settings</button>
       </nav>
-      <div className="mx-4 mt-auto mb-5 hidden rounded-2xl border border-line bg-[#fbf9ff] p-3.5 lg:block">
+      <div className="mx-4 mt-auto mb-5 hidden rounded-2xl border border-line bg-surface p-3.5 lg:block">
         <p className="flex items-center gap-2 text-sm font-bold"><Icon name="grid" size={16} /> Design preview</p><p className="mt-1 text-sm leading-5 text-muted">Demo content and settings are for this session only.</p>
       </div>
     </aside>
@@ -217,9 +217,9 @@ export default function App() {
         <div className="mx-auto flex min-h-[75px] max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7 lg:px-9">
           <div className="flex items-center gap-2 text-sm text-muted"><span>Workspace</span><Icon name="chevron" size={14} /><span className="font-bold text-ink">{view === 'Activity' ? profile.nav : view}</span></div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value as Role); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-line bg-[#faf8ff] pr-8 pl-3 text-sm font-bold text-ink">{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
+            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value as Role); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink">{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
             <button className={secondary} onClick={() => setModal('settings')}>Grade {grade}<Icon name="down" size={15} /></button>
-            <span title={profile.name} aria-label={profile.name} className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e6dbfc] text-sm font-extrabold text-[#5735a1]">{profile.initials}</span>
+            <span title={profile.name} aria-label={profile.name} className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-tint text-sm font-extrabold text-ink">{profile.initials}</span>
           </div>
         </div>
       </header>
@@ -229,12 +229,12 @@ export default function App() {
             <h1 tabIndex={-1} ref={heading} className="font-display text-[clamp(1.85rem,3.5vw,2.55rem)] leading-tight font-extrabold tracking-[-.055em]">{profile.greeting}</h1>
             <p className="mt-1.5 text-base text-muted">{role === 'Student' ? 'What would you like to learn today?' : `Here’s what’s happening in your Grade ${grade} workspace.`}</p>
           </div>
-          <section aria-label="Featured workspace action" className="relative isolate overflow-hidden rounded-[24px] border border-[#e5d9fc] bg-linear-to-br from-[#eee5ff] via-[#efe7ff] to-[#e5d7fc] px-5 py-6 sm:px-8 lg:px-9 lg:py-7">
+          <section aria-label="Featured workspace action" className="relative isolate overflow-hidden rounded-[24px] border border-brand-tint bg-linear-to-br from-brand-wash via-brand-soft to-brand-tint px-5 py-6 sm:px-8 lg:px-9 lg:py-7">
             <Notebook />
             <div className="relative max-w-[39rem] md:w-[59%]">
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-xs font-extrabold tracking-[.075em] text-[#583494]"><Icon name="sparkle" size={13} /> GRADE {grade} · {role.toUpperCase()}</div>
+              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold tracking-[.075em] text-accent"><Icon name="sparkle" size={13} /> GRADE {grade} · {role.toUpperCase()}</div>
               <h2 className="font-display text-[clamp(2rem,4.45vw,3.45rem)] leading-[1.02] font-extrabold tracking-[-.065em] whitespace-pre-line">{profile.title}</h2>
-              <p className="mt-3 max-w-[29rem] text-[15px] leading-6 text-[#54446b]">{profile.copy}</p>
+              <p className="mt-3 max-w-[29rem] text-[15px] leading-6 text-muted">{profile.copy}</p>
               <button onClick={roleAction} className={`${primary} mt-4`}>{role === 'Student' && <Icon name="camera" size={17} />}{profile.action}<Icon name="arrow" size={16} /></button>
             </div>
           </section>
@@ -261,15 +261,15 @@ export default function App() {
             {activity(true)}
           </>}
           {view === 'Safety & support' && <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-            <div className={`${panel} p-4`}><h2 className="mb-2 font-display text-xl font-bold">Sample refusal codes</h2><div role="group" aria-label="Choose a sample refusal code" className="space-y-1">{refusals.map(item => <button key={item.code} aria-pressed={refusalCode === item.code} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-left text-sm font-bold ${refusalCode === item.code ? 'bg-[#eee6fd] text-[#5633a3]' : 'text-muted hover:bg-[#faf7ff]'}`} onClick={() => setRefusalCode(item.code)}>{item.title}<Icon name="chevron" size={15} /></button>)}</div></div>
-            <div className="rounded-[20px] border border-[#e5d9fc] bg-[#f2eaff] p-5 sm:p-6" aria-live="polite"><p className="mb-2 break-all text-sm font-bold text-accent">{activeRefusal.code}</p><h2 className="font-display text-2xl font-extrabold">{activeRefusal.title}</h2><p className="mt-3 text-base leading-7">{activeRefusal.message}</p><p className="mt-4 text-sm text-muted">Illustrative copy and codes for design review.</p></div>
+            <div className={`${panel} p-4`}><h2 className="mb-2 font-display text-xl font-bold">Sample refusal codes</h2><div role="group" aria-label="Choose a sample refusal code" className="space-y-1">{refusals.map(item => <button key={item.code} aria-pressed={refusalCode === item.code} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-left text-sm font-bold ${refusalCode === item.code ? 'bg-brand-soft text-accent' : 'text-muted hover:bg-brand-wash'}`} onClick={() => setRefusalCode(item.code)}>{item.title}<Icon name="chevron" size={15} /></button>)}</div></div>
+            <div className="rounded-[20px] border border-brand-tint bg-brand-soft p-5 sm:p-6" aria-live="polite"><p className="mb-2 break-all text-sm font-bold text-accent">{activeRefusal.code}</p><h2 className="font-display text-2xl font-extrabold">{activeRefusal.title}</h2><p className="mt-3 text-base leading-7">{activeRefusal.message}</p><p className="mt-4 text-sm text-muted">Illustrative copy and codes for design review.</p></div>
           </div>}
         </>}
       </main>
     </div>
     {modal && <Dialog title={modal === 'photo' ? 'Ask with a photo' : modal === 'settings' ? 'Workspace settings' : selected.title} onClose={() => setModal(null)}>
       {modal === 'settings' && <div className="space-y-4">
-        <label className="block text-sm font-bold">Active grade<select className="mt-2 block min-h-11 w-full rounded-xl border border-line px-3" value={grade} onChange={event => setGrade(Number(event.target.value))}>{gradeOptions.map(option => <option key={option} value={option}>Grade {option}</option>)}</select></label>
+        <label className="block text-sm font-bold">Active grade<select className="mt-2 block min-h-11 w-full rounded-xl border border-control px-3" value={grade} onChange={event => setGrade(Number(event.target.value))}>{gradeOptions.map(option => <option key={option} value={option}>Grade {option}</option>)}</select></label>
         <p className="text-sm leading-6 text-muted">This setting applies across all five role previews. Changes and review decisions are kept only while this preview is open.</p>
         <button className={primary} onClick={() => setModal(null)}>Done</button>
       </div>}
@@ -278,7 +278,7 @@ export default function App() {
         <p className="text-sm text-muted">{selected.subject} · Grade {grade}</p>
         <div className="flex flex-wrap gap-2"><Label kind="ai" reviewed={reviewed(selected.id)} /><Label kind="source" /></div>
         <p className="text-sm text-muted">Source: {selected.source}</p>
-        <p className="rounded-xl bg-[#f7f2ff] p-4 text-base leading-7">{selected.text}</p>
+        <p className="rounded-xl bg-brand-wash p-4 text-base leading-7">{selected.text}</p>
         {canReview && <button className={primary} onClick={() => setReviews(previous => ({ ...previous, [`${grade}:${selected.id}`]: !previous[`${grade}:${selected.id}`] }))}><Icon name="check" size={16} />{reviewed(selected.id) ? 'Undo teacher review' : 'Mark as teacher-reviewed'}</button>}
         {canReview && <p className="text-sm text-muted" aria-live="polite">{reviewed(selected.id) ? 'Teacher review recorded in this session. Textbook verification is unchanged.' : 'This item is awaiting teacher review.'}</p>}
       </div>}
