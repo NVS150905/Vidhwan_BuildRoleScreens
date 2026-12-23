@@ -326,7 +326,7 @@ export default function App() {
       </main>
     </div>
     {modal && <Dialog title={modal === 'photo' ? 'Ask with a photo' : modal === 'settings' ? 'Workspace settings' : selected.title} onClose={() => setModal(null)}>
-      {modal === 'settings' &&}
+      {modal === 'settings' && <div className="space-y-4"><label className="block space-y-2"><span className="text-sm font-bold">Active grade</span><select value={grade} onChange={event => setGrade(Number(event.target.value))} className="min-h-11 w-full rounded-xl border border-control bg-white px-3 text-sm font-bold text-ink">{gradeOptions.map(option => <option key={option} value={option}>Grade {option}</option>)}</select></label><p className="text-sm text-muted">This setting applies across all five role previews. Changes and review decisions are kept only while this preview is open.</p><button className={primary} onClick={() => setModal(null)}>Done</button></div>}
       {modal === 'photo' && <PhotoFlow grade={grade} />}
       {modal === 'detail' && <div className="space-y-4">
         <p className="text-sm text-muted">{selected.subject} · Grade {grade}</p>
