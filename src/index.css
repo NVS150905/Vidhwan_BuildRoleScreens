@@ -29,6 +29,8 @@
   body {
     background: var(--color-surface);
     color: var(--color-ink);
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 4px 0px;
+    --figma-make-local-effect-type: DROP_SHADOW;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

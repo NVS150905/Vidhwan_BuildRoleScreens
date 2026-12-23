@@ -256,8 +256,8 @@ export default function App() {
         <div className="mx-auto flex min-h-[75px] max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7 lg:px-9">
           <div className="flex items-center gap-2 text-sm text-muted"><span>Workspace</span><Icon name="chevron" size={14} /><span className="font-bold text-ink">{view === 'Activity' ? profile.nav : view}</span></div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink">{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
-            <button className={secondary} onClick={() => setModal('settings')}>Grade {grade}<Icon name="down" size={15} /></button>
+            <label className="relative flex items-center"><span className="sr-only">Preview role</span><select value={role} onChange={event => { setRole(event.target.value); setView('Overview') }} className="min-h-11 cursor-pointer appearance-none rounded-xl border border-control bg-brand-wash pr-8 pl-3 text-sm font-bold text-ink" style={{ backdropFilter: 'none', boxShadow: 'rgba(0, 0, 0, 0.25) 0px 4px 4px 0px', '--figma-make-local-effect-type': 'DROP_SHADOW' }}>{roleKeys.map(key => <option key={key}>{key}</option>)}</select><span className="pointer-events-none absolute right-2.5 text-muted"><Icon name="down" size={15} /></span></label>
+            <button className={secondary} onClick={() => setModal('settings')} style={{ backdropFilter: 'none', boxShadow: 'rgba(0, 0, 0, 0.25) 0px 4px 4px 0px inset', '--figma-make-local-effect-type': 'INNER_SHADOW' }}>Grade {grade}<Icon name="down" size={15} /></button>
             <span title={profile.name} aria-label={profile.name} className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-tint text-sm font-extrabold text-ink">{profile.initials}</span>
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function App() {
             <h1 tabIndex={-1} ref={heading} className="font-display text-[clamp(1.85rem,3.5vw,2.55rem)] leading-tight font-extrabold tracking-[-.055em]">{profile.greeting}</h1>
             <p className="mt-1.5 text-base text-muted">{role === 'Student' ? 'What would you like to learn today?' : `Here’s what’s happening in your Grade ${grade} workspace.`}</p>
           </div>
-          <section aria-label="Featured workspace action" className="relative isolate overflow-hidden rounded-[24px] border border-brand-tint bg-linear-to-br from-brand-wash via-brand-soft to-brand-tint px-5 py-6 sm:px-8 lg:px-9 lg:py-7">
+          <section aria-label="Featured workspace action" className="relative isolate overflow-hidden rounded-[24px] border border-brand-tint bg-linear-to-br from-brand-wash via-brand-soft to-brand-tint px-5 py-6 sm:px-8 lg:px-9 lg:py-7" style={{ filter: 'none', backdropFilter: 'none', boxShadow: 'rgba(0, 0, 0, 0.25) 0px 4px 4px 0px inset', '--figma-make-local-effect-type': 'INNER_SHADOW' }}>
             <Notebook />
             <div className="relative max-w-[39rem] md:w-[59%]">
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold tracking-[.075em] text-accent"><Icon name="sparkle" size={13} /> GRADE {grade} · {role.toUpperCase()}</div>
