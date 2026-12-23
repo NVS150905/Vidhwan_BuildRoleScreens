@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { readRevisionCards, revisionBytes, revisionKey, revisionLimit, writeRevisionCards, type RevisionCard } from './revision-storage'
 
 const icons = {
   home: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
@@ -18,6 +19,7 @@ const icons = {
   upload: 'M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4',
   check: 'm5 12 4 4L19 6',
   grid: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+  download: 'M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4',
 }
 
 function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) {
@@ -57,7 +59,7 @@ const roles = {
   Parent: { initials: 'RM', name: 'Riya Mehta', greeting: 'Welcome, Riya!', title: 'Stay close to\nthe learning journey.', copy: 'See recent practice and understand the labels and guidance that appear in your learner’s workspace.', action: 'View learning activity', activity: 'Recent learner activity', nav: 'Learning activity' },
 }
 type Role = keyof typeof roles
-type View = 'Overview' | 'Activity' | 'Review Studio' | 'Safety & support'
+type View = 'Overview' | 'Activity' | 'Review Studio' | 'Safety & support' | 'Offline revision'
 type Modal = 'photo' | 'settings' | 'detail'
 const gradeOptions = Array.from({ length: 5 }, (_, index) => index + 6)
 const lessons = [
@@ -76,6 +78,7 @@ const panel = 'rounded-[20px] border border-line bg-white'
 const primary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted'
 const secondary = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-control bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-brand-wash'
 const roleKeys = Object.keys(roles) as Role[]
+const testDevices = ['Redmi A2 (2 GB RAM)', 'Samsung Galaxy A03 Core (2 GB RAM)', 'Nokia C12 (2 GB RAM)']
 
 function Label({ kind, reviewed = false }: { kind: 'ai' | 'source'; reviewed?: boolean }) {
   return <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${kind === 'source' ? 'bg-brand-tint text-ink' : reviewed ? 'bg-ink text-white' : 'bg-surface text-ink'}`}><span className="shrink-0"><Icon name={kind === 'source' ? 'info' : reviewed ? 'check' : 'sparkle'} size={13} /></span>{kind === 'source' ? 'Not textbook-verified' : reviewed ? 'Teacher-reviewed' : 'AI-prepared, not yet teacher-reviewed'}</span>
@@ -154,15 +157,54 @@ export default function App() {
   const [selected, setSelected] = useState<(typeof lessons)[number]>(lessons[0])
   const [reviews, setReviews] = useState<Record<string, boolean>>({})
   const [filter, setFilter] = useState('All')
-  const [refusalCode, setRefusalCode] = useState<string>(refusals[0].code)
+  const [savedCards, setSavedCards] = useState<RevisionCard[]>([])
+  const [storageStatus, setStorageStatus] = useState('')
+  const [offlineReady, setOfflineReady] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const profile = roles[role]
   const reviewed = (id: string) => Boolean(reviews[`${grade}:${id}`])
   const pending = lessons.filter(item => !reviewed(item.id)).length
   const canReview = role === 'Subject teacher'
-  const activeRefusal = refusals.find(item => item.code === refusalCode) ?? refusals[0]
-  const go = (next: View) => { setView(next); window.scrollTo(0, 0); requestAnimationFrame(() => heading.current?.focus()) }
-  const openItem = (item: (typeof lessons)[number]) => { setSelected(item); setModal('detail') }
+  const selectedCardId = `${grade}:${selected.id}`
+  const selectedIsSaved = savedCards.some(card => card.id === selectedCardId)
+  const usedBytes = savedCards.length ? revisionBytes(savedCards) : 0
+  useEffect(() => {
+    const refresh = () => {
+      try { setSavedCards(readRevisionCards(localStorage)) }
+      catch { setStorageStatus('Saved cards could not be read in this browser.') }
+    }
+    const sync = (event: StorageEvent) => { if (event.key === revisionKey || event.key === null) refresh() }
+    refresh()
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+    const workerUrl = new URL(`${import.meta.env.BASE_URL}revision-offline.js`, window.location.href)
+    if (workerUrl.origin !== window.location.origin) return
+    let mounted = true
+    void navigator.serviceWorker.register(workerUrl).then(() => navigator.serviceWorker.ready).then(() => {
+      if (mounted) setOfflineReady(true)
+    }).catch(() => { /* The UI keeps its offline readiness notice. */ })
+    return () => { mounted = false }
+  }, [])
+  const go = (next: View) => { setStorageStatus(''); setView(next); window.scrollTo(0, 0); requestAnimationFrame(() => heading.current?.focus()) }
+  const openItem = (item: (typeof lessons)[number]) => { setStorageStatus(''); setSelected(item); setModal('detail') }
+  const updateCard = (id: string, card?: RevisionCard) => {
+    try {
+      const current = readRevisionCards(localStorage)
+      const next = current.filter(item => item.id !== id)
+      if (card) next.push(card)
+      if (!writeRevisionCards(localStorage, next)) {
+        setStorageStatus('The 1 MiB limit has been reached. Remove a saved card before adding this one.')
+        return
+      }
+      setSavedCards(next)
+      setStorageStatus(card ? 'Revision card saved on this device.' : 'Revision card removed.')
+    } catch {
+      setStorageStatus('Could not update saved cards. Check whether this browser allows local storage and has space available.')
+    }
+  }
   const roleAction = () => {
     if (role === 'Student') setModal('photo')
     else if (role === 'Subject teacher') go('Review Studio')
@@ -173,6 +215,7 @@ export default function App() {
     { label: 'Overview', view: 'Overview', icon: 'home' },
     { label: profile.nav, view: 'Activity', icon: 'book' },
     { label: 'Review Studio', view: 'Review Studio', icon: 'flask' },
+    { label: 'Offline revision', view: 'Offline revision', icon: 'download' },
     { label: 'Safety & support', view: 'Safety & support', icon: 'shield' },
   ] as const
   const cards = [
@@ -209,7 +252,7 @@ export default function App() {
         <button onClick={() => setModal('settings')} className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-muted hover:bg-brand-wash lg:gap-3"><Icon name="settings" size={19} />Settings</button>
       </nav>
       <div className="mx-4 mt-auto mb-5 hidden rounded-2xl border border-line bg-surface p-3.5 lg:block">
-        <p className="flex items-center gap-2 text-sm font-bold"><Icon name="grid" size={16} /> Design preview</p><p className="mt-1 text-sm leading-5 text-muted">Demo content and settings are for this session only.</p>
+        <p className="flex items-center gap-2 text-sm font-bold"><Icon name="grid" size={16} /> Design preview</p><p className="mt-1 text-sm leading-5 text-muted">Settings reset after this session. Saved cards stay in this browser.</p>
       </div>
     </aside>
     <div className="min-w-0">
@@ -252,7 +295,7 @@ export default function App() {
           <div className="mb-5">
             <p className="mb-2 text-sm font-bold text-accent">GRADE {grade} · {role.toUpperCase()}</p>
             <h1 tabIndex={-1} ref={heading} className="font-display text-4xl font-extrabold tracking-[-.055em]">{view === 'Activity' ? profile.activity : view}</h1>
-            <p className="mt-2 text-base text-muted">{view === 'Review Studio' ? 'See which materials have been reviewed and where each explanation comes from.' : view === 'Safety & support' ? 'Preview the supportive messages shown when Studyroom can’t answer a question.' : 'Open an item to see its explanation, review status, and source.'}</p>
+            <p className="mt-2 text-base text-muted">{view === 'Review Studio' ? 'See which materials have been reviewed and where each explanation comes from.' : view === 'Safety & support' ? 'Read the exact student-facing message for each refusal case in this prototype.' : view === 'Offline revision' ? 'Keep text-only revision cards on this device. Photos and typed questions are never saved here.' : 'Open an item to see its explanation, review status, and source.'}</p>
           </div>
           {view === 'Activity' && activity()}
           {view === 'Review Studio' && <>
@@ -260,10 +303,29 @@ export default function App() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2" role="group" aria-label="Filter materials">{['All', 'Awaiting review', 'Reviewed'].map(option => <button key={option} aria-pressed={filter === option} className={filter === option ? primary : secondary} onClick={() => setFilter(option)}>{option}</button>)}</div><p className="text-sm text-muted">{canReview ? 'Open a material to mark or undo its review.' : 'Read-only preview. The subject teacher can change review status.'}</p></div>
             {activity(true)}
           </>}
-          {view === 'Safety & support' && <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-            <div className={`${panel} p-4`}><h2 className="mb-2 font-display text-xl font-bold">Sample refusal codes</h2><div role="group" aria-label="Choose a sample refusal code" className="space-y-1">{refusals.map(item => <button key={item.code} aria-pressed={refusalCode === item.code} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-left text-sm font-bold ${refusalCode === item.code ? 'bg-brand-soft text-accent' : 'text-muted hover:bg-brand-wash'}`} onClick={() => setRefusalCode(item.code)}>{item.title}<Icon name="chevron" size={15} /></button>)}</div></div>
-            <div className="rounded-[20px] border border-brand-tint bg-brand-soft p-5 sm:p-6" aria-live="polite"><p className="mb-2 break-all text-sm font-bold text-accent">{activeRefusal.code}</p><h2 className="font-display text-2xl font-extrabold">{activeRefusal.title}</h2><p className="mt-3 text-base leading-7">{activeRefusal.message}</p><p className="mt-4 text-sm text-muted">Illustrative copy and codes for design review.</p></div>
-          </div>}
+          {view === 'Safety & support' && <>
+            <p className="mb-4 text-sm text-muted">Sample codes and copy for design review. The photo question flow uses these same messages.</p>
+            <div className="grid gap-4 md:grid-cols-2">{refusals.map(item => <article key={item.code} className={`${panel} p-5`}>
+              <p className="mb-2 break-words text-sm font-bold text-accent">{item.code}</p>
+              <h2 className="font-display text-xl font-extrabold">{item.title}</h2>
+              <blockquote className="mt-3 rounded-xl bg-brand-wash p-4 text-base leading-7">{item.message}</blockquote>
+            </article>)}</div>
+          </>}
+          {view === 'Offline revision' && <>
+            <section className={`${panel} mb-4 p-5`} aria-labelledby="storage-heading">
+              <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 id="storage-heading" className="font-display text-xl font-extrabold">Device storage</h2><p className="text-sm font-bold">{usedBytes.toLocaleString()} bytes used of 1 MiB</p></div>
+              <meter aria-label="Revision card storage used" min={0} max={revisionLimit} value={Math.min(usedBytes, revisionLimit)} className="my-2 h-3 w-full appearance-none overflow-hidden rounded-full bg-line [&::-webkit-meter-bar]:border-0 [&::-webkit-meter-bar]:bg-line [&::-webkit-meter-optimum-value]:bg-brand [&::-moz-meter-bar]:bg-brand" />
+              <p className="text-sm text-muted">{offlineReady ? 'Ready to reopen offline in this browser.' : import.meta.env.PROD ? 'Open the published app while online before relying on offline access.' : 'This preview saves cards locally. Offline reopening is available in the published app after a connected visit.'} The limit applies to cards across all grades, not the app itself.</p>
+              <p role="status" className="text-sm font-bold text-accent empty:hidden">{storageStatus}</p>
+            </section>
+            {savedCards.length === 0 ? <section className={`${panel} p-5`}><h2 className="font-display text-xl font-extrabold">No saved cards yet</h2><p className="mt-2 text-sm text-muted">Open a learning item and select “Save revision card.”</p><button className={`${secondary} mt-3`} onClick={() => go('Activity')}>Browse learning items</button></section> :
+              <div className="grid gap-4 md:grid-cols-2">{savedCards.map(card => <article key={card.id} className={`${panel} space-y-3 p-5`}>
+                <p className="text-sm text-muted">{card.subject} · Grade {card.grade}</p><h2 className="font-display text-xl font-extrabold">{card.title}</h2>
+                <div className="flex flex-wrap gap-2"><Label kind="ai" reviewed={card.reviewed} /><Label kind="source" /></div>
+                <p className="text-sm text-muted">Source: {card.source}</p><p className="text-base leading-7">{card.text}</p>
+                <button className={secondary} aria-label={`Remove ${card.title}, Grade ${card.grade}`} onClick={() => { updateCard(card.id); requestAnimationFrame(() => heading.current?.focus()) }}>Remove card</button>
+              </article>)}</div>}
+          </>}
         </>}
       </main>
     </div>
@@ -271,6 +333,11 @@ export default function App() {
       {modal === 'settings' && <div className="space-y-4">
         <label className="block text-sm font-bold">Active grade<select className="mt-2 block min-h-11 w-full rounded-xl border border-control px-3" value={grade} onChange={event => setGrade(Number(event.target.value))}>{gradeOptions.map(option => <option key={option} value={option}>Grade {option}</option>)}</select></label>
         <p className="text-sm leading-6 text-muted">This setting applies across all five role previews. Changes and review decisions are kept only while this preview is open.</p>
+        <section className="rounded-xl bg-brand-wash p-4" aria-labelledby="test-targets">
+          <h3 id="test-targets" className="font-display text-lg font-extrabold">Low-end phone test targets</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{testDevices.map(device => <li key={device}>{device}</li>)}</ul>
+          <p className="mt-2 text-sm text-muted">Physical-device testing pending: check offline reopen in airplane mode, the full-storage message, and the photo and refusal flows on each phone.</p>
+        </section>
         <button className={primary} onClick={() => setModal(null)}>Done</button>
       </div>}
       {modal === 'photo' && <PhotoFlow grade={grade} />}
@@ -281,6 +348,11 @@ export default function App() {
         <p className="rounded-xl bg-brand-wash p-4 text-base leading-7">{selected.text}</p>
         {canReview && <button className={primary} onClick={() => setReviews(previous => ({ ...previous, [`${grade}:${selected.id}`]: !previous[`${grade}:${selected.id}`] }))}><Icon name="check" size={16} />{reviewed(selected.id) ? 'Undo teacher review' : 'Mark as teacher-reviewed'}</button>}
         {canReview && <p className="text-sm text-muted" aria-live="polite">{reviewed(selected.id) ? 'Teacher review recorded in this session. Textbook verification is unchanged.' : 'This item is awaiting teacher review.'}</p>}
+        <div className="flex flex-wrap gap-2">
+          <button className={secondary} onClick={() => updateCard(selectedCardId, selectedIsSaved ? undefined : { id: selectedCardId, grade, title: selected.title, subject: selected.subject, text: selected.text, source: selected.source, reviewed: reviewed(selected.id) })}><Icon name={selectedIsSaved ? 'close' : 'download'} size={16} />{selectedIsSaved ? 'Remove saved card' : 'Save revision card'}</button>
+          {selectedIsSaved && <button className={secondary} onClick={() => { setModal(null); go('Offline revision') }}>Open offline revision</button>}
+        </div>
+        <p role="status" className="text-sm font-bold text-accent empty:hidden">{storageStatus}</p>
       </div>}
     </Dialog>}
   </div>

@@ -22,6 +22,18 @@ export default defineConfig(({ mode }) => {
 react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      {
+        name: 'vidhwan-offline-revision',
+        apply: 'build',
+        generateBundle(_options, bundle) {
+          const assets = Object.keys(bundle).filter(file => /\.(?:js|css)$/.test(file)).sort()
+          this.emitFile({
+            type: 'asset',
+            fileName: 'revision-offline.js',
+            source: `const shellFiles = ${JSON.stringify(assets)};\n${fs.readFileSync(path.resolve(__dirname, 'src/revision-worker.js'), 'utf8')}`,
+          })
+        },
+      },
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
