@@ -239,7 +239,7 @@ export default function App() {
   return <div className="min-h-screen lg:grid lg:grid-cols-[235px_minmax(0,1fr)]">
     <aside className="flex flex-col border-b border-line bg-white lg:sticky lg:top-0 lg:h-dvh lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 px-5 py-5 lg:px-6 lg:py-7">
-        <img src="/logos/03-horizontal-lockup_light-colourway_transparent.svg" alt="Vidhwan Labs" className="h-11 w-auto" />
+        <img src="/logos/03-horizontal-lockup_light-colourway_transparent.svg" alt="Vidhwan Labs" className="h-14 w-auto max-w-full" />
         
       </div>
       <nav aria-label="Workspace" className="grid grid-cols-2 gap-1 px-3 pb-3 sm:grid-cols-3 lg:block lg:space-y-1 lg:px-4 lg:pt-5">
