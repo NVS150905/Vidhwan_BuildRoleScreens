@@ -54,3 +54,45 @@
     }
   }
 }
+@keyframes bookFloatTilt {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2.5deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.hero-book-motion {
+  transform-origin: 55% 65%;
+  animation: bookFloatTilt 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-book-motion:hover {
+  animation-play-state: paused;
+}
+
+.hero-sparkle-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparklePulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-book-motion,
+  .hero-sparkle-motion {
+    animation: none !important;
+  }
+}
