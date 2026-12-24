@@ -165,6 +165,95 @@ function Notebook() {
   );
 }
 
+function NotebookStage() {
+  const stageRef = useRef(null);
+  const draggingRef = useRef(false);
+  const lastPosRef = useRef({ x: 0, y: 0 });
+  const tiltRef = useRef({ x: 0, y: 0 });
+  const [paused, setPaused] = useState(false);
+  const [flipBoost, setFlipBoost] = useState(false);
+
+  const applyTilt = (x, y) => {
+    const el = stageRef.current;
+    if (!el) return;
+    el.style.setProperty("--book-tilt-x", `${x.toFixed(1)}deg`);
+    el.style.setProperty("--book-tilt-y", `${y.toFixed(1)}deg`);
+  };
+
+  const handlePointerDown = (e) => {
+    draggingRef.current = true;
+    lastPosRef.current = { x: e.clientX, y: e.clientY };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    const el = stageRef.current;
+    if (!el) return;
+    if (draggingRef.current) {
+      const dx = e.clientX - lastPosRef.current.x;
+      const dy = e.clientY - lastPosRef.current.y;
+      lastPosRef.current = { x: e.clientX, y: e.clientY };
+      tiltRef.current.y = Math.max(-45, Math.min(45, tiltRef.current.y + dx * 0.35));
+      tiltRef.current.x = Math.max(-28, Math.min(28, tiltRef.current.x - dy * 0.25));
+      applyTilt(tiltRef.current.x, tiltRef.current.y);
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    applyTilt(-ny * 10, nx * 16);
+  };
+
+  const handlePointerUp = () => {
+    draggingRef.current = false;
+  };
+
+  const handlePointerLeave = () => {
+    draggingRef.current = false;
+    tiltRef.current = { x: 0, y: 0 };
+    applyTilt(0, 0);
+  };
+
+  const handleClick = () => {
+    setFlipBoost(true);
+    window.setTimeout(() => setFlipBoost(false), 1350);
+  };
+
+  return (
+    <div
+      ref={stageRef}
+      role="button"
+      tabIndex={0}
+      aria-label="Interactive 3D notebook. Click to turn pages, double-click to pause."
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
+      onDoubleClick={() => setPaused((p) => !p)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
+      className="notebook-stage absolute bottom-0 right-[1%] z-10 h-full w-[48%] max-md:hidden focus:outline-none"
+    >
+      <div
+        className={`notebook-rotator h-full w-full ${paused ? "is-paused" : ""} ${flipBoost ? "is-flip-boost" : ""}`}
+      >
+        <Notebook />
+        <div className="notebook-pages-3d" aria-hidden="true">
+          <span className="notebook-page-leaf" />
+          <span className="notebook-page-leaf" />
+          <span className="notebook-page-leaf" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const roles = {
   Student: {
     initials: "AM",
@@ -794,11 +883,7 @@ export default function App() {
                   "--figma-make-local-effect-type": "INNER_SHADOW",
                 }}
               >
-                <div className="notebook-stage pointer-events-none absolute bottom-0 right-[1%] h-full w-[48%] max-md:hidden">
-                  <div className="notebook-rotator h-full w-full">
-                    <Notebook />
-                  </div>
-                </div>
+                <NotebookStage />
                 <div className="relative max-w-[39rem] md:w-[59%]">
                   <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold tracking-[.075em] text-accent">
                     <Icon name="sparkle" size={13} /> GRADE {grade} · {role.toUpperCase()}
