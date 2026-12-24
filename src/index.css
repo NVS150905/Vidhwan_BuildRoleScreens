@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Manrope", system-ui, sans-serif;
   --color-white: #ffffff;
-  --color-ink: #0B0B0B;
-  --color-brand: #FF6A13;
+  --color-ink: #0b0b0b;
+  --color-brand: #ff6a13;
   --color-accent: color-mix(in srgb, var(--color-brand) 55%, var(--color-ink));
   --color-brand-hover: color-mix(in srgb, var(--color-brand) 88%, var(--color-ink));
   --color-brand-wash: color-mix(in srgb, var(--color-brand) 5%, var(--color-white));
@@ -33,7 +33,7 @@
     --figma-make-local-effect-type: DROP_SHADOW;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
   }

@@ -3,6 +3,7 @@
 Interactive UI preview for the five role views (**Student**, **Subject Teacher**, **Class Teacher**, **School Admin**, and **Parent**) across **Grades 6–10**.
 
 ## What is included
+
 - Dynamic **Active grade** setting (`Grade 6` to `Grade 10`) applied across all five role previews
 - **Review Studio** with content labels: `"AI-prepared, not yet teacher-reviewed"` and `"Not textbook-verified"` (with source)
 - **Safety & support** caring-refusal messages by refusal code (such as `UNCLEAR_PHOTO`)
@@ -10,6 +11,7 @@ Interactive UI preview for the five role views (**Student**, **Subject Teacher**
 - Vidhwan Labs SVG brand lockups, mark, and favicon in `public/logos/`
 
 ## Run locally
+
 Requires **Git**, **Node.js** (18+), and **pnpm**.
 
 ```bash
