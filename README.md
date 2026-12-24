@@ -8,7 +8,7 @@ Interactive UI preview built with **React 19 + Vite + Tailwind CSS** for five ro
 - **Review Studio labels:** Provenance tags including `"AI-prepared, not yet teacher-reviewed"` and `"Not textbook-verified"` (with source attribution).
 - **Safety & support refusals:** Caring refusal messages keyed by refusal code (for example, `UNCLEAR_PHOTO`).
 - **Photo question flow:** Guided **Ask with a photo** experience.
-- **Hero  Notebook:** Autonomous 3D interactiion in `src/App.jsx` (`NotebookStage`) and `src/index.css` (`notebookAutoRotate`) with `prefers-reduced-motion` support.
+- **Hero  Notebook:** Autonomous 3D interaction in `src/App.jsx` (`NotebookStage`) and `src/index.css` (`notebookAutoRotate`) with `prefers-reduced-motion` support.
 - **Brand assets:** Vidhwan Labs SVG lockups, mark, and favicon under `public/logos/`.
 
 ## Run Locally
