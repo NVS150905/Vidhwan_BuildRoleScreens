@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import {
   readRevisionCards,
   revisionBytes,
@@ -6,7 +6,6 @@ import {
   revisionLimit,
   writeRevisionCards,
 } from "./revision-storage.js";
-import { RotatingBook3D } from "./components/RotatingBook3D";
 const icons = {
   home: "M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
   camera:
@@ -48,12 +47,7 @@ function Icon({ name, size = 20 }) {
 
 function Notebook() {
   return (
-    <svg
-      viewBox="0 0 470 290"
-      className="pointer-events-none absolute bottom-0 right-[1%] h-full w-[48%] max-md:hidden"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 470 290" className="h-full w-full" fill="none" aria-hidden="true">
       <defs>
         <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1" fill="var(--color-accent)" opacity=".32" />
@@ -800,7 +794,11 @@ export default function App() {
                   "--figma-make-local-effect-type": "INNER_SHADOW",
                 }}
               >
-                <Notebook />
+                <div className="notebook-stage pointer-events-none absolute bottom-0 right-[1%] h-full w-[48%] max-md:hidden">
+                  <div className="notebook-rotator h-full w-full">
+                    <Notebook />
+                  </div>
+                </div>
                 <div className="relative max-w-[39rem] md:w-[59%]">
                   <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-extrabold tracking-[.075em] text-accent">
                     <Icon name="sparkle" size={13} /> GRADE {grade} · {role.toUpperCase()}
