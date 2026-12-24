@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { readRevisionCards, revisionBytes, revisionKey, revisionLimit, writeRevisionCards } from './revision-storage.js'
-
+import { RotatingBook3D } from "./components/RotatingBook3D";
 const icons = {
   home: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   camera: 'M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',
