@@ -1,23 +1,23 @@
 ﻿# Vidhwan Labs — Role Screens Preview
 
-Interactive UI preview for the five role views (**Student**, **Subject Teacher**, **Class Teacher**, **School Admin**, and **Parent**) across **Grades 6–10**.
+Interactive UI preview built with **React 19 + Vite + Tailwind CSS** for five role views (**Student**, **Subject Teacher**, **Class Teacher**, **School Admin**, and **Parent**) across Grades 6–10.
 
-## What is included
+## What's Included
 
-- Dynamic **Active grade** setting (`Grade 6` to `Grade 10`) applied across all five role previews
-- **Review Studio** with content labels: `"AI-prepared, not yet teacher-reviewed"` and `"Not textbook-verified"` (with source)
-- **Safety & support** caring-refusal messages by refusal code (such as `UNCLEAR_PHOTO`)
-- **Photo question** flow (`Ask with a photo`)
-- Vidhwan Labs SVG brand lockups, mark, and favicon in `public/logos/`
+- **Dynamic active grade:** Switch between Grades 6–10 and apply it across all five role previews.
+- **Review Studio labels:** Provenance tags including `"AI-prepared, not yet teacher-reviewed"` and `"Not textbook-verified"` (with source attribution).
+- **Safety & support refusals:** Caring refusal messages keyed by refusal code (for example, `UNCLEAR_PHOTO`).
+- **Photo question flow:** Guided **Ask with a photo** experience.
+- **Hero 3D Notebook:** Autonomous 3D rotation in `src/App.jsx` (`NotebookStage`) and `src/index.css` (`notebookAutoRotate`) with `prefers-reduced-motion` support.
+- **Brand assets:** Vidhwan Labs SVG lockups, mark, and favicon under `public/logos/`.
 
-## Run locally
+## Run Locally
 
-Requires **Git**, **Node.js** (18+), and **pnpm**.
+Requires **Git**, **Node.js (18+)**, and **pnpm**.
 
 ```bash
-git clone https://github.com/NVS150905/Vidhwan_BuildRoleScreens.git
+git clone [https://github.com/NVS150905/Vidhwan_BuildRoleScreens.git](https://github.com/NVS150905/Vidhwan_BuildRoleScreens.git)
 cd Vidhwan_BuildRoleScreens
-npm install -g pnpm
 pnpm install
 pnpm dev
 ```
